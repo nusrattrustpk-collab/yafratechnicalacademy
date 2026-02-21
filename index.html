@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Education System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f4f6f9;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+nav {
+    background: #34495e;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+section {
+    display: none;
+    padding: 20px;
+}
+
+.active {
+    display: block;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+input, select, button {
+    padding: 8px;
+    margin: 5px 0;
+    width: 100%;
+}
+
+button {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1a252f;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h2>Online Education System</h2>
+</header>
+
+<nav>
+<a onclick="showSection('home')">Home</a>
+<a onclick="showSection('courses')">Courses</a>
+<a onclick="showSection('registration')">Registration</a>
+<a onclick="showSection('result')">Result Search</a>
+<a onclick="showSection('certificate')">Certificate</a>
+</nav>
+
+<!-- Home -->
+<section id="home" class="active">
+<h3>Welcome</h3>
+<p>This is a complete online education platform where you can explore courses, register, check results, and download certificates.</p>
+</section>
+
+<!-- Courses -->
+<section id="courses">
+<h3>Course List</h3>
+
+<div class="card">
+<h4>Web Development</h4>
+<p>Complete course covering HTML, CSS, and JavaScript.</p>
+</div>
+
+<div class="card">
+<h4>Graphic Design</h4>
+<p>Learn Photoshop and Illustrator.</p>
+</div>
+
+<div class="card">
+<h4>Digital Marketing</h4>
+<p>SEO and Social Media Marketing course.</p>
+</div>
+
+</section>
+
+<!-- Registration -->
+<section id="registration">
+<h3>Registration Form</h3>
+
+<form onsubmit="registerStudent(event)">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+
+<select id="course">
+<option>Web Development</option>
+<option>Graphic Design</option>
+<option>Digital Marketing</option>
+</select>
+
+<button type="submit">Register</button>
+</form>
+
+<p id="regMessage"></p>
+
+</section>
+
+<!-- Result Search -->
+<section id="result">
+<h3>Result Search</h3>
+
+<input type="text" id="rollNo" placeholder="Enter Roll Number">
+<button onclick="searchResult()">Check Result</button>
+
+<p id="resultOutput"></p>
+
+</section>
+
+<!-- Certificate -->
+<section id="certificate">
+<h3>Download Certificate</h3>
+
+<input type="text" id="certName" placeholder="Enter Your Name">
+<button onclick="downloadCertificate()">Download</button>
+
+</section>
+
+<script>
+function showSection(sectionId) {
+    let sections = document.querySelectorAll("section");
+    sections.forEach(section => {
+        section.classList.remove("active");
+    });
+    document.getElementById(sectionId).classList.add("active");
+}
+
+function registerStudent(event) {
+    event.preventDefault();
+    document.getElementById("regMessage").innerText =
+        "Registration completed successfully!";
+}
+
+function searchResult() {
+    let roll = document.getElementById("rollNo").value;
+    if (roll === "123") {
+        document.getElementById("resultOutput").innerText =
+            "Congratulations! You have passed.";
+    } else {
+        document.getElementById("resultOutput").innerText =
+            "Result not found.";
+    }
+}
+
+function downloadCertificate() {
+    let name = document.getElementById("certName").value;
+    if (name === "") {
+        alert("Please enter your name");
+        return;
+    }
+
+    let content = `
+    Certificate of Completion
+
+    This is to certify that
+    ${name}
+
+    has successfully completed the course.
+    `;
+
+    let blob = new Blob([content], { type: "application/pdf" });
+    let link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "certificate.pdf";
+    link.click();
+}
+</script>
+
+</body>
+</html>
